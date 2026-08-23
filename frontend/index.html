@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetMonitor — Sign in</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text y='.9em' x='50%' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>N</text></svg>" />
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo" style="width:42px;height:42px;font-size:20px">N</div>
+        <div class="brand-name" style="font-size:22px">Net<span>Monitor</span></div>
+      </div>
+      <p class="login-sub">Secure Network &amp; System Monitoring</p>
+
+      <div class="error-banner" id="error-banner"></div>
+
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label class="field-label" for="username">Username</label>
+          <input class="input" id="username" name="username" type="text"
+                  placeholder="username or email" required minlength="3" autofocus />
+        </div>
+        <div class="field">
+          <label class="field-label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password"
+                 placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100" id="login-btn">Sign in</button>
+      </form>
+
+      <div class="login-footer">
+        Protected area · Authorized personnel only<br />
+        All access attempts are logged and audited.
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script>
+    (function () {
+      if (API.token()) {
+        window.location.href = "/dashboard.html";
+        return;
+      }
+      const form = document.getElementById("login-form");
+      const banner = document.getElementById("error-banner");
+      const btn = document.getElementById("login-btn");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        banner.classList.remove("show");
+        btn.disabled = true;
+        btn.textContent = "Signing in...";
+        try {
+          const result = await API.post("/api/auth/login", {
+            username: document.getElementById("username").value.trim(),
+            password: document.getElementById("password").value,
+          });
+          API.saveSession(result.access_token, result.user);
+          UI.toast(`Welcome back, ${result.user.username}`, "success", "Signed in");
+          window.location.href = "/dashboard.html";
+        } catch (err) {
+          banner.textContent = err.message || "Login failed";
+          banner.classList.add("show");
+          btn.disabled = false;
+          btn.textContent = "Sign in";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

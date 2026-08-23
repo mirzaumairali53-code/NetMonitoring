@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Databases & migrations artifacts
+*.db
+*.sqlite3
+instance/
+
+# Environment / secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Node / tooling
+node_modules/
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Build outputs
+dist/
+build/
+htmlcov/
+.coverage
+coverage.xml
