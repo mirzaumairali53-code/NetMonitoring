@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NetMonitor — Secure Network & System Monitoring Dashboard
 
 A production-ready monitoring platform for Windows/Linux fleets:
@@ -201,3 +202,7 @@ Empirically tested, not assumed: 70 pytest tests run after every change; live en
 Bugs found by verification and fixed, not hand-waved: naive-UTC .timestamp() timezone bug, missing flush() before FK use in seed, username-vs-email login mismatch, get_password_hash wrong import name.
 Real deployment debugging: when the Dockerized stack returned 401 on login, I diagnosed it as an empty database (not an auth bug) by exec'ing into the backend container, seeded Postgres there, verified login through nginx on :8080, then documented the step in the README.
 So: AI wrote it, but every component has been executed and observed working — and the honest remaining risks are exactly the three named in Q8.
+=======
+# NetMonitoring
+Secure Network &amp; System Monitoring Dashboard for Windows/Linux fleets, built with FastAPI, PostgreSQL, JavaScript, and Python.
+>>>>>>> 50b1d9e3125f0828ed06b22cbaea6d648245c9c6
